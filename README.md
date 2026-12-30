@@ -1,6 +1,6 @@
 # Taskify - Professional To-Do Application API & Web Platform
 
-Taskify is a robust, production-ready Full-Stack Python web application and scalable RESTful API built on the Flask ecosystem. 
+Taskify is a full-stack Python portfolio application and REST API built on the Flask ecosystem. 
 
 Designed iteratively across 9 comprehensive engineering phases, this project demonstrates advanced concepts in backend application factory architecture, stateful Session authentication, stateless JWT security, SQL relational modeling, dynamic frontend integrations, and deployment-ready WSGI scaling.
 
@@ -18,9 +18,9 @@ Designed iteratively across 9 comprehensive engineering phases, this project dem
   - Authorized JSON Web Tokens (JWT) natively serving the decoupled JSON API (`Flask-JWT-Extended`).
 - **Cryptographic Hashing**: Secure storage of user passwords leveraged by Werkzeug's `pbkdf2:sha256` iterations.
 - **CSRF Defense**: Omni-present Cross-Site Request Forgery (`Flask-WTF`) tokens meticulously injected against all state-mutating HTML forms.
-- **Rate-Limiting (DDoS Protection)**: Throttled ingress pipelines (`Flask-Limiter`) enforcing strict API threshold boundaries on Authentication endpoints (e.g., 5 min/attempts for Registration).
+- **Application-level rate limiting**: Throttled ingress pipelines (`Flask-Limiter`) enforcing strict API threshold boundaries on Authentication endpoints (e.g., 5 min/attempts for Registration).
 - **HTTP Security Headers**: Automated `Flask-Talisman` integration injecting rigorous modern browser protections (HSTS, nosniff, frame-deny) solely in production.
-- **Parametrized Execution**: Complete SQL Injection immunity implicitly inherited via SQLAlchemy's abstract ORM transaction building.
+- **Parametrized Execution**: SQLAlchemy ORM parameterization helps reduce SQL injection risk when used correctly; raw SQL and other input paths still require review.
 - **Password Complexity Validation**: Form logic blocking weak entropy combinations natively upon registration.
 
 ### Professional UI/UX
@@ -36,7 +36,7 @@ Designed iteratively across 9 comprehensive engineering phases, this project dem
 
 ### Testing & Quality Assurance
 - Advanced `pytest` suites (`test_flows.py`, `test_api.py`) simulating comprehensive e2e workflows.
-- Modularized fixtures leveraging isolated in-memory test databases (`sqlite:///test_todo.db`) and CSRF exemptions to rigorously exercise endpoint authorization logic natively.
+- Modularized fixtures leveraging isolated test databases (`sqlite:///test_todo.db`) and CSRF exemptions to rigorously exercise endpoint authorization logic natively.
 
 ---
 
@@ -117,3 +117,8 @@ The application has been outfitted sequentially for horizontal scaling via Docke
 3. The platform will automatically execute the contained `Dockerfile`, which exposes port `10000`, delegates execution natively to `gunicorn`, and leverages the optimized Thread geometries written inside `gunicorn_config.py` explicitly for Web Concurrency.
 
 
+
+
+## Project status and verification
+
+This is a portfolio project. Security controls, scalability and deployment readiness should be validated before production use. Run the documented test suite locally and review configuration, secret management and deployment settings before exposing the service publicly.
